@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPITR.ME · For the Smartest Person in the Room (You)</title>
+<meta name="description" content="A free daily email with the stories that matter to you from ITP Media Group's brands. Pick your topics and SPITR learns from what you read.">
+<style>
+:root{--bg:#ececec;--ink:#111;--muted:#6b6b6b;--accent:#e4572e;--mono:'Courier New',Courier,monospace;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--serif)}
+main{max-width:640px;margin:0 auto;padding:40px 16px 56px}
+header{text-align:center;margin-bottom:24px}
+.logo{font:700 44px/1 var(--mono);letter-spacing:2px;margin:0}
+.tag{font:14px var(--mono);color:var(--muted);margin:8px 0 0}
+.card{background:#fff;padding:28px 32px;margin-bottom:16px}
+@media (max-width:520px){.card{padding:22px 18px}.logo{font-size:36px}}
+h2{font-size:24px;line-height:1.25;margin:0 0 10px}
+p{margin:0 0 14px}
+ul.points{margin:0;padding-left:20px}
+ul.points li{margin-bottom:6px}
+label.f{display:block;font:13px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+input[type=text],input[type=email]{width:100%;font:17px var(--serif);padding:12px 14px;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink)}
+input:focus-visible,button:focus-visible,.chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+fieldset{border:0;margin:18px 0 0;padding:0}
+legend{font:13px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:0 0 4px;padding:0}
+.hint{font:13px var(--mono);color:var(--muted);margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);font:14px var(--mono);cursor:pointer;user-select:none;background:#fff}
+.chip input:checked+span{background:var(--ink);color:#fff}
+.chip input:disabled:not(:checked)+span{opacity:.4;cursor:not-allowed}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:22px 0 0;font-size:15px}
+.consent input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+button{margin-top:22px;width:100%;min-height:52px;background:var(--ink);color:#fff;border:0;font:700 16px var(--mono);letter-spacing:1px;cursor:pointer}
+button[disabled]{opacity:.6;cursor:progress}
+.msg{font:14px var(--mono);margin:14px 0 0;min-height:1em}
+.msg.err{color:#b3261e}
+.hp{position:absolute;left:-9999px}
+.done h2{margin-top:0}
+footer{text-align:center;font:12px/1.6 var(--mono);color:var(--muted);margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1 class="logo">SPITR.ME</h1>
+<p class="tag">For the Smartest Person in the Room (You)</p>
+</header>
+
+<section class="card" aria-labelledby="what">
+<h2 id="what">One email a day. Only the stories you care about.</h2>
+<ul class="points">
+<li>Picked from ten ITP Media Group brands, including Arabian Business, Construction Week and Oil &amp; Gas Middle East.</li>
+<li>It learns from what you open, so it gets better every week.</li>
+<li>Every edition has one story from somewhere you don’t usually look.</li>
+</ul>
+</section>
+
+<section class="card" id="form-card">
+<form id="signup" novalidate>
+<label class="f" for="first_name">First name</label>
+<input type="text" id="first_name" name="first_name" autocomplete="given-name" maxlength="60">
+
+<label class="f" for="email">Work email</label>
+<input type="email" id="email" name="email" autocomplete="email" required>
+
+<fieldset>
+<legend>Your topics</legend>
+<p class="hint" id="topic-hint">Pick 3 to 8. You can change them any time.</p>
+<div class="chips" id="topics" aria-describedby="topic-hint"></div>
+</fieldset>
+
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+<label class="consent"><input type="checkbox" id="consent" name="consent" required>
+<span>Send me SPITR.ME every morning. I can unsubscribe in one click at the bottom of any email.</span></label>
+
+<button type="submit" id="go">Start my SPITR</button>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+</form>
+</section>
+
+<footer>SPITR.ME is made by ITP Media Group.</footer>
+</main>
+
+<script>
+{
+  const API = "https://gvkbrgdsboonxcnzzvfj.supabase.co/functions/v1/signup";
+  const MIN = 3, MAX = 8;
+  // Used if the topic list can't be loaded; kept in step with supabase/migrations/001_schema.sql.
+  const FALLBACK = [["oil-gas","Oil & Gas"],["energy-transition","Energy Transition"],["utilities","Power & Water"],
+    ["construction","Construction"],["real-estate","Real Estate"],["banking-finance","Banking & Finance"],
+    ["markets","Markets & Investing"],["startups","Startups & Tech"],["ai","AI"],["aviation","Aviation"],
+    ["travel","Travel & Tourism"],["hotels","Hotels"],["food-dining","Food & Dining"],
+    ["logistics","Logistics & Supply Chain"],["retail","Retail"],["automotive","Automotive"],["luxury","Luxury"],
+    ["watches","Watches"],["style","Style & Grooming"],["culture","Culture & Entertainment"],["sport","Sport"],
+    ["law-policy","Law & Policy"],["leadership","Leadership & Careers"],["saudi","Saudi Arabia"],["uae","UAE"],
+    ["things-to-do","Things to Do in Dubai"]].map(([slug,label]) => ({slug,label}));
+
+  const box = document.getElementById("topics");
+  const form = document.getElementById("signup");
+  const msg = document.getElementById("msg");
+  const go = document.getElementById("go");
+
+  function drawTopics(list) {
+    box.replaceChildren(...list.map(t => {
+      const l = document.createElement("label"); l.className = "chip";
+      const i = document.createElement("input"); i.type = "checkbox"; i.name = "topics"; i.value = t.slug;
+      const s = document.createElement("span"); s.textContent = t.label;
+      l.append(i, s); return l;
+    }));
+  }
+  function picked() { return [...box.querySelectorAll("input:checked")].map(i => i.value); }
+  box.addEventListener("change", () => {
+    const full = picked().length >= MAX;
+    for (const i of box.querySelectorAll("input")) i.disabled = full && !i.checked;
+  });
+
+  drawTopics(FALLBACK);
+  fetch(API).then(r => r.ok ? r.json() : null).then(list => {
+    if (Array.isArray(list) && list.length && !picked().length) drawTopics(list);
+  }).catch(() => {});
+
+  function say(text, err) { msg.textContent = text; msg.className = "msg" + (err ? " err" : ""); }
+
+  form.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const email = form.email.value.trim(), topics = picked();
+    if (!/^\S+@\S+\.\S{2,}$/.test(email)) return say("Please enter your email address.", true);
+    if (topics.length < MIN) return say(`Pick at least ${MIN} topics.`, true);
+    if (!form.consent.checked) return say("Please tick the box so we can send you SPITR.", true);
+    go.disabled = true; say("Signing you up…");
+    try {
+      const r = await fetch(API, {method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({email, first_name: form.first_name.value.trim(), topics,
+                              consent: true, website: form.website.value})});
+      const out = await r.json().catch(() => ({}));
+      if (!r.ok || !out.ok) throw new Error(out.error || "Something went wrong. Please try again.");
+      const card = document.getElementById("form-card");
+      const h = document.createElement("h2"); h.textContent = "You’re in.";
+      const p = document.createElement("p");
+      p.textContent = "Your first SPITR lands tomorrow morning. Open what interests you and it will learn from there.";
+      card.classList.add("done"); card.replaceChildren(h, p);
+    } catch (e) {
+      say(e.message, true); go.disabled = false;
+    }
+  });
+}
+</script>
+</body>
+</html>

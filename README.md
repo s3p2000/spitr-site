@@ -1,2 +1,4 @@
 # spitr-site
-Public sign-up page for SPITR.ME. Only static files; the app lives in a private repo.
+
+The public sign-up page for SPITR.ME, served by GitHub Pages. Static files only.
+The source of truth is `site/` in the private SPITR repo; copy changes from there.
