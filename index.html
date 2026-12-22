@@ -4,145 +4,253 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SPITR.ME · For the Smartest Person in the Room (You)</title>
-<meta name="description" content="A free daily email with the stories that matter to you from ITP Media Group's brands. Pick your topics and SPITR learns from what you read.">
+<meta name="description" content="One email every morning with the stories that matter to you from ten ITP Media Group newsrooms. Pick your topics and it learns from what you read.">
 <style>
-:root{--bg:#ececec;--ink:#111;--muted:#6b6b6b;--accent:#e4572e;--mono:'Courier New',Courier,monospace;--serif:Georgia,'Times New Roman',serif}
-*{box-sizing:border-box}
+:root{--bg:#ececec;--paper:#fff;--ink:#111;--muted:#6b6b6b;--line:#d6d6d6;--accent:#e4572e;--mono:'Courier New',Courier,monospace;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--serif)}
-main{max-width:640px;margin:0 auto;padding:40px 16px 56px}
-header{text-align:center;margin-bottom:24px}
-.logo{font:700 44px/1 var(--mono);letter-spacing:2px;margin:0}
-.tag{font:14px var(--mono);color:var(--muted);margin:8px 0 0}
-.card{background:#fff;padding:28px 32px;margin-bottom:16px}
-@media (max-width:520px){.card{padding:22px 18px}.logo{font-size:36px}}
-h2{font-size:24px;line-height:1.25;margin:0 0 10px}
-p{margin:0 0 14px}
-ul.points{margin:0;padding-left:20px}
-ul.points li{margin-bottom:6px}
-label.f{display:block;font:13px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
-input[type=text],input[type=email]{width:100%;font:17px var(--serif);padding:12px 14px;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink)}
-input:focus-visible,button:focus-visible,.chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
-fieldset{border:0;margin:18px 0 0;padding:0}
-legend{font:13px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:0 0 4px;padding:0}
-.hint{font:13px var(--mono);color:var(--muted);margin:0 0 10px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{font:700 26px/1 var(--mono);letter-spacing:2px;text-decoration:none}
+.navlink{font:14px var(--mono);text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:40px;padding-bottom:72px}
+.eyebrow{font:13px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-size:54px;line-height:1.05;letter-spacing:-.5px;margin:0 0 18px;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(228,87,46,.35) 62%)}
+.lede{font-size:19px;color:#333;margin:0 0 28px;max-width:30em}
+.join{display:flex;gap:8px;flex-wrap:wrap;max-width:520px}
+.join input{flex:1 1 240px;font:17px var(--serif);padding:14px 16px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:0;min-height:54px}
+.btn{min-height:54px;padding:0 22px;background:var(--ink);color:#fff;border:2px solid var(--ink);font:700 15px var(--mono);letter-spacing:1px;cursor:pointer;border-radius:0}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.fine{font:13px var(--mono);color:var(--muted);margin:12px 0 0}
+.brands{font:12px/1.9 var(--mono);color:var(--muted);letter-spacing:.5px;margin-top:30px;max-width:520px}
+.brands b{color:var(--ink);font-weight:700}
+
+/* Sample edition */
+.sample{position:relative}
+.sheet{background:var(--paper);box-shadow:0 1px 0 var(--line),0 18px 40px rgba(0,0,0,.08);padding:26px 28px}
+.sheet + .sheet{position:absolute;inset:14px -14px -14px 14px;z-index:-1;box-shadow:0 1px 0 var(--line)}
+.sheet-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+.sheet-head span:first-child{font:700 20px var(--mono);letter-spacing:1.5px}
+.sheet-head span:last-child{font:12px var(--mono);color:var(--muted)}
+.item{display:grid;grid-template-columns:34px 1fr;gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.num{font:13px var(--mono);color:var(--muted);padding-top:3px}
+.src{font:11px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.ttl{font-size:17px;line-height:1.3;font-weight:700;margin:2px 0 0}
+.diff{display:inline-block;background:var(--accent);color:#fff;font:10px var(--mono);letter-spacing:1px;padding:2px 6px;margin-bottom:4px}
+
+/* How it works */
+.how{background:var(--paper);padding:64px 0}
+.how h2,.topics-step h2{font-size:34px;line-height:1.15;margin:0 0 30px;text-wrap:balance}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.step .k{font:700 13px var(--mono);color:var(--accent);letter-spacing:1px}
+.step h3{font-size:21px;margin:8px 0 6px}
+.step p{margin:0;color:#333}
+
+/* Step 2: topics */
+.topics-step{padding-top:56px;padding-bottom:72px}
+.panel{background:var(--paper);padding:34px 36px;max-width:860px}
+.panel .eyebrow{margin-bottom:8px}
+.fname{display:block;font:13px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.fname span{text-transform:none;letter-spacing:0}
+.fname-in{width:100%;max-width:360px;font:17px var(--serif);padding:12px 14px;border:2px solid var(--ink);border-radius:0;margin:0 0 26px;background:var(--paper);color:var(--ink)}
+.fname-in:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.group{margin:0 0 22px;border:0;padding:0}
+.group legend{font:13px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:0;margin:0 0 10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative}
 .chip input{position:absolute;opacity:0;width:1px;height:1px}
-.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);font:14px var(--mono);cursor:pointer;user-select:none;background:#fff}
+.chip span{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:2px solid var(--ink);font:14px var(--mono);cursor:pointer;user-select:none;background:var(--paper)}
+.chip span::before{content:"+";font-weight:700}
 .chip input:checked+span{background:var(--ink);color:#fff}
-.chip input:disabled:not(:checked)+span{opacity:.4;cursor:not-allowed}
-.consent{display:flex;gap:10px;align-items:flex-start;margin:22px 0 0;font-size:15px}
+.chip input:checked+span::before{content:"✓"}
+.chip input:disabled:not(:checked)+span{opacity:.35;cursor:not-allowed}
+.chip input:focus-visible+span,.btn:focus-visible,.join input:focus-visible,.consent input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{position:sticky;bottom:0;background:var(--paper);border-top:2px solid var(--ink);margin:8px -36px -34px;padding:16px 36px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.count{font:14px var(--mono)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;flex:1 1 320px}
 .consent input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
-button{margin-top:22px;width:100%;min-height:52px;background:var(--ink);color:#fff;border:0;font:700 16px var(--mono);letter-spacing:1px;cursor:pointer}
-button[disabled]{opacity:.6;cursor:progress}
-.msg{font:14px var(--mono);margin:14px 0 0;min-height:1em}
+.msg{font:14px var(--mono);margin:12px 0 0;min-height:1em;width:100%}
 .msg.err{color:#b3261e}
 .hp{position:absolute;left:-9999px}
-.done h2{margin-top:0}
-footer{text-align:center;font:12px/1.6 var(--mono);color:var(--muted);margin-top:24px}
+.done{text-align:left}
+.done h2{font-size:40px;margin:0 0 10px}
+
+footer{font:12px/1.7 var(--mono);color:var(--muted);padding:28px 0 40px;text-align:center}
+[hidden]{display:none!important}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:40px;padding-top:16px;padding-bottom:48px}
+  h1{font-size:40px}
+  .steps{grid-template-columns:1fr;gap:26px}
+  .panel{padding:26px 20px}
+  .bar{margin:8px -20px -26px;padding:14px 20px}
+  .sheet + .sheet{display:none}
+}
 </style>
 </head>
 <body>
+<div class="wrap">
+<nav><a class="logo" href="#top" id="top">SPITR.ME</a><a class="navlink" href="#how">How it works</a></nav>
+</div>
+
 <main>
-<header>
-<h1 class="logo">SPITR.ME</h1>
-<p class="tag">For the Smartest Person in the Room (You)</p>
-</header>
+<section class="wrap hero" id="intro">
+  <div>
+    <p class="eyebrow">For the Smartest Person in the Room (You)</p>
+    <h1>Ten newsrooms. <em>Five minutes.</em> Only what matters to you.</h1>
+    <p class="lede">SPITR reads every story from ITP Media Group’s brands and sends you the handful worth your morning. It learns from what you open, so it gets sharper every week.</p>
+    <form class="join" id="step1" novalidate>
+      <label class="hp" for="email">Work email</label>
+      <input type="email" id="email" name="email" placeholder="Your work email" autocomplete="email" required aria-label="Work email">
+      <button class="btn" type="submit">Get SPITR free</button>
+    </form>
+    <p class="fine" id="msg1" role="status" aria-live="polite">Free. One email a day. Unsubscribe in one click.</p>
+    <p class="brands"><b>Picked from</b> Arabian Business · Oil &amp; Gas Middle East · Construction Week · Utilities Middle East · Aviation Business · Logistics Middle East · Hotelier · Caterer · Time Out Dubai · Esquire</p>
+  </div>
 
-<section class="card" aria-labelledby="what">
-<h2 id="what">One email a day. Only the stories you care about.</h2>
-<ul class="points">
-<li>Picked from ten ITP Media Group brands, including Arabian Business, Construction Week and Oil &amp; Gas Middle East.</li>
-<li>It learns from what you open, so it gets better every week.</li>
-<li>Every edition has one story from somewhere you don’t usually look.</li>
-</ul>
+  <div class="sample" aria-label="Example of a SPITR edition">
+    <div class="sheet">
+      <div class="sheet-head"><span>SPITR.ME</span><span>Tuesday, 06:30</span></div>
+      <div class="item"><span class="num">01</span><div><div class="src">Oil &amp; Gas Middle East</div><p class="ttl">Wood wins $68m contract for Spirit Energy’s Morecambe Hub</p></div></div>
+      <div class="item"><span class="num">02</span><div><div class="src">Utilities Middle East</div><p class="ttl">EDF signs civil works contract for six EPR2 reactors</p></div></div>
+      <div class="item"><span class="num">03</span><div><div class="src">Arabian Business</div><p class="ttl">Oman turns to drones to monitor its national gas pipeline</p></div></div>
+      <div class="item"><span class="num">04</span><div><div class="src">Utilities Middle East</div><p class="ttl">PLIME opens Rabigh filter factory for Saudi desalination</p></div></div>
+      <div class="item"><span class="num"></span><div><span class="diff">SOMETHING DIFFERENT</span><div class="src">Time Out Dubai</div><p class="ttl">Flying to Europe this winter? UAE warns of border delays</p></div></div>
+    </div>
+    <div class="sheet" aria-hidden="true"></div>
+  </div>
 </section>
 
-<section class="card" id="form-card">
-<form id="signup" novalidate>
-<label class="f" for="first_name">First name</label>
-<input type="text" id="first_name" name="first_name" autocomplete="given-name" maxlength="60">
-
-<label class="f" for="email">Work email</label>
-<input type="email" id="email" name="email" autocomplete="email" required>
-
-<fieldset>
-<legend>Your topics</legend>
-<p class="hint" id="topic-hint">Pick 3 to 8. You can change them any time.</p>
-<div class="chips" id="topics" aria-describedby="topic-hint"></div>
-</fieldset>
-
-<div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-
-<label class="consent"><input type="checkbox" id="consent" name="consent" required>
-<span>Send me SPITR.ME every morning. I can unsubscribe in one click at the bottom of any email.</span></label>
-
-<button type="submit" id="go">Start my SPITR</button>
-<p class="msg" id="msg" role="status" aria-live="polite"></p>
-</form>
+<section class="wrap topics-step" id="step2" hidden>
+  <form class="panel" id="signup" novalidate>
+    <p class="eyebrow">Step 2 of 2</p>
+    <h2>What do you want to read about?</h2>
+    <label class="fname" for="first_name">What should we call you? <span>(optional)</span></label>
+    <input class="fname-in" type="text" name="first_name" id="first_name" autocomplete="given-name" maxlength="60" placeholder="First name">
+    <div id="groups"></div>
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="bar">
+      <span class="count" id="count" aria-live="polite">Pick at least 3</span>
+      <label class="consent"><input type="checkbox" id="consent" name="consent" required>
+        <span>Send me SPITR.ME every morning. I can unsubscribe at any time.</span></label>
+      <button class="btn" type="submit" id="go" disabled>Start my SPITR</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </div>
+  </form>
 </section>
 
-<footer>SPITR.ME is made by ITP Media Group.</footer>
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>How SPITR works</h2>
+    <div class="steps">
+      <div class="step"><span class="k">01</span><h3>Pick your topics</h3><p>Choose 3 to 8 subjects, from oil and gas to aviation to where to eat in Dubai.</p></div>
+      <div class="step"><span class="k">02</span><h3>Get one email at 06:30</h3><p>Five stories that match, plus one from somewhere you don’t usually look.</p></div>
+      <div class="step"><span class="k">03</span><h3>It learns as you read</h3><p>Every click, and every “More like this” or “Less”, tunes tomorrow’s edition.</p></div>
+    </div>
+  </div>
+</section>
+
 </main>
+
+<footer class="wrap">SPITR.ME is made by ITP Media Group.</footer>
 
 <script>
 {
   const API = "https://gvkbrgdsboonxcnzzvfj.supabase.co/functions/v1/signup";
   const MIN = 3, MAX = 8;
-  // Used if the topic list can't be loaded; kept in step with supabase/migrations/001_schema.sql.
-  const FALLBACK = [["oil-gas","Oil & Gas"],["energy-transition","Energy Transition"],["utilities","Power & Water"],
-    ["construction","Construction"],["real-estate","Real Estate"],["banking-finance","Banking & Finance"],
-    ["markets","Markets & Investing"],["startups","Startups & Tech"],["ai","AI"],["aviation","Aviation"],
-    ["travel","Travel & Tourism"],["hotels","Hotels"],["food-dining","Food & Dining"],
-    ["logistics","Logistics & Supply Chain"],["retail","Retail"],["automotive","Automotive"],["luxury","Luxury"],
-    ["watches","Watches"],["style","Style & Grooming"],["culture","Culture & Entertainment"],["sport","Sport"],
-    ["law-policy","Law & Policy"],["leadership","Leadership & Careers"],["saudi","Saudi Arabia"],["uae","UAE"],
-    ["things-to-do","Things to Do in Dubai"]].map(([slug,label]) => ({slug,label}));
+  // Kept in step with supabase/migrations/001_schema.sql. Labels are refreshed from the API when it answers.
+  const GROUPS = [
+    ["Business & money", ["markets","banking-finance","real-estate","startups","ai","leadership","law-policy"]],
+    ["Energy & industry", ["oil-gas","energy-transition","utilities","construction","logistics","aviation","automotive"]],
+    ["Travel & lifestyle", ["travel","hotels","food-dining","things-to-do","luxury","watches","style","culture","sport","retail"]],
+    ["Regions", ["uae","saudi"]],
+  ];
+  const LABELS = {"oil-gas":"Oil & Gas","energy-transition":"Energy Transition","utilities":"Power & Water",
+    "construction":"Construction","real-estate":"Real Estate","banking-finance":"Banking & Finance",
+    "markets":"Markets & Investing","startups":"Startups & Tech","ai":"AI","aviation":"Aviation",
+    "travel":"Travel & Tourism","hotels":"Hotels","food-dining":"Food & Dining","logistics":"Logistics & Supply Chain",
+    "retail":"Retail","automotive":"Automotive","luxury":"Luxury","watches":"Watches","style":"Style & Grooming",
+    "culture":"Culture & Entertainment","sport":"Sport","law-policy":"Law & Policy","leadership":"Leadership & Careers",
+    "saudi":"Saudi Arabia","uae":"UAE","things-to-do":"Things to Do in Dubai"};
 
-  const box = document.getElementById("topics");
-  const form = document.getElementById("signup");
-  const msg = document.getElementById("msg");
-  const go = document.getElementById("go");
+  const $ = id => document.getElementById(id);
+  const groupsBox = $("groups"), form = $("signup"), go = $("go"), count = $("count");
+  let email = "";
 
-  function drawTopics(list) {
-    box.replaceChildren(...list.map(t => {
-      const l = document.createElement("label"); l.className = "chip";
-      const i = document.createElement("input"); i.type = "checkbox"; i.name = "topics"; i.value = t.slug;
-      const s = document.createElement("span"); s.textContent = t.label;
-      l.append(i, s); return l;
+  function draw() {
+    const known = new Set(Object.keys(LABELS)), used = new Set();
+    const sets = GROUPS.map(([name, slugs]) => [name, slugs.filter(s => known.has(s))]);
+    const rest = [...known].filter(s => !sets.some(([, sl]) => sl.includes(s)));
+    if (rest.length) sets.push(["More", rest]);
+    groupsBox.replaceChildren(...sets.filter(([, sl]) => sl.length).map(([name, slugs]) => {
+      const fs = document.createElement("fieldset"); fs.className = "group";
+      const lg = document.createElement("legend"); lg.textContent = name;
+      const box = document.createElement("div"); box.className = "chips";
+      for (const slug of slugs) {
+        if (used.has(slug)) continue; used.add(slug);
+        const l = document.createElement("label"); l.className = "chip";
+        const i = document.createElement("input"); i.type = "checkbox"; i.name = "topics"; i.value = slug;
+        const s = document.createElement("span"); s.textContent = LABELS[slug];
+        l.append(i, s); box.append(l);
+      }
+      fs.append(lg, box); return fs;
     }));
   }
-  function picked() { return [...box.querySelectorAll("input:checked")].map(i => i.value); }
-  box.addEventListener("change", () => {
-    const full = picked().length >= MAX;
-    for (const i of box.querySelectorAll("input")) i.disabled = full && !i.checked;
-  });
+  const picked = () => [...groupsBox.querySelectorAll("input:checked")].map(i => i.value);
+  function update() {
+    const n = picked().length;
+    for (const i of groupsBox.querySelectorAll("input")) i.disabled = n >= MAX && !i.checked;
+    count.textContent = n < MIN ? `Pick at least ${MIN} (${n} so far)` : `${n} of ${MAX} picked`;
+    go.disabled = n < MIN;
+  }
+  groupsBox.addEventListener("change", update);
 
-  drawTopics(FALLBACK);
+  draw(); update();
   fetch(API).then(r => r.ok ? r.json() : null).then(list => {
-    if (Array.isArray(list) && list.length && !picked().length) drawTopics(list);
+    if (!Array.isArray(list) || !list.length || picked().length) return;
+    for (const k of Object.keys(LABELS)) delete LABELS[k];
+    for (const t of list) LABELS[t.slug] = t.label;
+    draw(); update();
   }).catch(() => {});
 
-  function say(text, err) { msg.textContent = text; msg.className = "msg" + (err ? " err" : ""); }
+  $("step1").addEventListener("submit", ev => {
+    ev.preventDefault();
+    email = $("email").value.trim();
+    const m = $("msg1");
+    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { m.textContent = "Please enter your email address."; m.style.color = "#b3261e"; return; }
+    m.textContent = "Free. One email a day. Unsubscribe in one click."; m.style.color = "";
+    $("step2").hidden = false;
+    $("step2").scrollIntoView({behavior: "smooth", block: "start"});
+    groupsBox.querySelector("input")?.focus({preventScroll: true});
+  });
+
+  function say(text, err) { const m = $("msg"); m.textContent = text; m.className = "msg" + (err ? " err" : ""); }
 
   form.addEventListener("submit", async ev => {
     ev.preventDefault();
-    const email = form.email.value.trim(), topics = picked();
-    if (!/^\S+@\S+\.\S{2,}$/.test(email)) return say("Please enter your email address.", true);
+    const topics = picked();
     if (topics.length < MIN) return say(`Pick at least ${MIN} topics.`, true);
-    if (!form.consent.checked) return say("Please tick the box so we can send you SPITR.", true);
+    if (!$("consent").checked) return say("Please tick the box so we can send you SPITR.", true);
     go.disabled = true; say("Signing you up…");
     try {
       const r = await fetch(API, {method: "POST", headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({email, first_name: form.first_name.value.trim(), topics,
+        body: JSON.stringify({email, first_name: $("first_name").value.trim(), topics,
                               consent: true, website: form.website.value})});
       const out = await r.json().catch(() => ({}));
       if (!r.ok || !out.ok) throw new Error(out.error || "Something went wrong. Please try again.");
-      const card = document.getElementById("form-card");
+      const done = document.createElement("div"); done.className = "panel done";
       const h = document.createElement("h2"); h.textContent = "You’re in.";
       const p = document.createElement("p");
-      p.textContent = "Your first SPITR lands tomorrow morning. Open what interests you and it will learn from there.";
-      card.classList.add("done"); card.replaceChildren(h, p);
+      p.textContent = "Your first SPITR lands tomorrow at 06:30. Open what interests you and it will learn from there.";
+      done.append(h, p); form.replaceWith(done);
+      done.scrollIntoView({behavior: "smooth", block: "center"});
     } catch (e) {
       say(e.message, true); go.disabled = false;
     }
