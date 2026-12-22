@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>Your SPITR settings · SPITR.ME</title>
 <style>
 :root{--bg:#ececec;--paper:#fff;--ink:#111;--muted:#6b6b6b;--line:#d6d6d6;--accent:#e4572e;--mono:'Courier New',Courier,monospace;--serif:Georgia,'Times New Roman',serif}
@@ -14,6 +14,7 @@ a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
 .logo{font:700 26px/1 var(--mono);letter-spacing:2px;text-decoration:none}
+.navs{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
 .navlink{font:14px var(--mono);text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px}
 
 /* Hero */
@@ -106,7 +107,7 @@ footer{font:12px/1.7 var(--mono);color:var(--muted);padding:28px 0 40px;text-ali
 </head>
 <body>
 <div class="wrap">
-<nav><a class="logo" href="./">SPITR.ME</a><a class="navlink" href="privacy.html">Privacy</a></nav>
+<nav><a class="logo" href="./">SPITR.ME</a><span class="navs"><a class="navlink" href="./">Today’s picks</a><a class="navlink" href="privacy.html">Privacy</a></span></nav>
 </div>
 <main class="wrap page">
   <div class="panel" id="loading"><p class="eyebrow">Your settings</p><h1>One moment…</h1></div>
@@ -232,6 +233,7 @@ footer{font:12px/1.7 var(--mono);color:var(--muted);padding:28px 0 40px;text-ali
     if (!r.ok) return show("bad");
     const data = await r.json();
     status = data.status;
+    try { localStorage.setItem("spitr_t", token); } catch {}
     if (data.first_name) $("hello").textContent = `${data.first_name}, your topics`;
     draw(data.topics, data.picked); update(); showStatus();
     show(q.get("u") === "1" && status !== "unsubscribed" ? "unsub" : "prefs");

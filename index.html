@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>SPITR.ME · For the Smartest Person in the Room (You)</title>
 <meta name="description" content="One email every morning with the stories that matter to you from ten ITP Media Group newsrooms. Pick your topics and it learns from what you read.">
 <style>
@@ -14,6 +15,7 @@ a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
 .logo{font:700 26px/1 var(--mono);letter-spacing:2px;text-decoration:none}
+.navs{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
 .navlink{font:14px var(--mono);text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px}
 
 /* Hero */
@@ -32,7 +34,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(228,87,4
 .brands b{color:var(--ink);font-weight:700}
 
 /* Sample edition */
-.sample{position:relative}
+.stack{position:relative}
 .sheet{background:var(--paper);box-shadow:0 1px 0 var(--line),0 18px 40px rgba(0,0,0,.08);padding:26px 28px}
 .sheet + .sheet{position:absolute;inset:14px -14px -14px 14px;z-index:-1;box-shadow:0 1px 0 var(--line)}
 .sheet-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
@@ -44,6 +46,18 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(228,87,4
 .src{font:11px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
 .ttl{font-size:17px;line-height:1.3;font-weight:700;margin:2px 0 0}
 .diff{display:inline-block;background:var(--accent);color:#fff;font:10px var(--mono);letter-spacing:1px;padding:2px 6px;margin-bottom:4px}
+
+a.item{color:inherit;text-decoration:none}
+a.item:hover .ttl{text-decoration:underline}
+.item{transition:opacity .35s}
+.item.fade{opacity:0}
+.live{display:inline-flex;align-items:center;gap:6px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.live::before{animation:none}.item{transition:none}}
+.me{font:14px/1.7 var(--mono);margin:0}
+.me a{margin-right:14px}
+.sample-note{font:12px var(--mono);color:var(--muted);margin:26px 2px 0}
 
 /* How it works */
 .how{background:var(--paper);padding:64px 0}
@@ -97,7 +111,7 @@ footer{font:12px/1.7 var(--mono);color:var(--muted);padding:28px 0 40px;text-ali
 </head>
 <body>
 <div class="wrap">
-<nav><a class="logo" href="#top" id="top">SPITR.ME</a><a class="navlink" href="#how">How it works</a></nav>
+<nav><a class="logo" href="#top" id="top">SPITR.ME</a><span class="navs"><a class="navlink" href="#how">How it works</a><a class="navlink" href="privacy.html">Privacy</a><a class="navlink" id="nav-me" href="#" hidden>My settings</a></span></nav>
 </div>
 
 <main>
@@ -112,19 +126,25 @@ footer{font:12px/1.7 var(--mono);color:var(--muted);padding:28px 0 40px;text-ali
       <button class="btn" type="submit">Get SPITR free</button>
     </form>
     <p class="fine" id="msg1" role="status" aria-live="polite">Free. One email a day. Unsubscribe in one click.</p>
+    <p class="me" id="me" hidden></p>
     <p class="brands"><b>Picked from</b> Arabian Business · Oil &amp; Gas Middle East · Construction Week · Utilities Middle East · Aviation Business · Logistics Middle East · Hotelier · Caterer · Time Out Dubai · Esquire</p>
   </div>
 
-  <div class="sample" aria-label="Example of a SPITR edition">
+  <div class="sample" aria-label="Today’s SPITR stories">
+    <div class="stack">
     <div class="sheet">
-      <div class="sheet-head"><span>SPITR.ME</span><span>Tuesday, 06:30</span></div>
+      <div class="sheet-head"><span id="sheet-title">SPITR.ME</span><span id="sheet-when">Tuesday, 06:30</span></div>
+      <div id="items">
       <div class="item"><span class="num">01</span><div><div class="src">Oil &amp; Gas Middle East</div><p class="ttl">Wood wins $68m contract for Spirit Energy’s Morecambe Hub</p></div></div>
       <div class="item"><span class="num">02</span><div><div class="src">Utilities Middle East</div><p class="ttl">EDF signs civil works contract for six EPR2 reactors</p></div></div>
       <div class="item"><span class="num">03</span><div><div class="src">Arabian Business</div><p class="ttl">Oman turns to drones to monitor its national gas pipeline</p></div></div>
       <div class="item"><span class="num">04</span><div><div class="src">Utilities Middle East</div><p class="ttl">PLIME opens Rabigh filter factory for Saudi desalination</p></div></div>
       <div class="item"><span class="num"></span><div><span class="diff">SOMETHING DIFFERENT</span><div class="src">Time Out Dubai</div><p class="ttl">Flying to Europe this winter? UAE warns of border delays</p></div></div>
+      </div>
     </div>
     <div class="sheet" aria-hidden="true"></div>
+    </div>
+    <p class="sample-note" id="sample-note"></p>
   </div>
 </section>
 
@@ -163,7 +183,8 @@ footer{font:12px/1.7 var(--mono);color:var(--muted);padding:28px 0 40px;text-ali
 
 <script>
 {
-  const API = "https://gvkbrgdsboonxcnzzvfj.supabase.co/functions/v1/signup";
+  const FN = "https://gvkbrgdsboonxcnzzvfj.supabase.co/functions/v1/";
+  const API = FN + "signup";
   const MIN = 3, MAX = 8;
   // Kept in step with supabase/migrations/001_schema.sql. Labels are refreshed from the API when it answers.
   const GROUPS = [
@@ -220,6 +241,82 @@ footer{font:12px/1.7 var(--mono);color:var(--muted);padding:28px 0 40px;text-ali
     draw(); update();
   }).catch(() => {});
 
+
+  // ---- Live stories beside the form: the newest from all brands in rotation, or the reader's own picks.
+  const KEY = "spitr_t";
+  const store = { get: () => { try { return localStorage.getItem(KEY); } catch { return null; } },
+                  set: v => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch {} } };
+  const urlToken = new URLSearchParams(location.search).get("t");
+  if (urlToken && /^[a-f0-9]{32}$/.test(urlToken)) { store.set(urlToken); history.replaceState(null, "", location.pathname); }
+  const itemsBox = $("items");
+  let timer = null;
+
+  function ago(iso) {
+    const h = Math.max(0, (Date.now() - Date.parse(iso)) / 3.6e6);
+    return h < 1 ? `${Math.max(1, Math.round(h * 60))} min ago` : h < 24 ? `${Math.round(h)}h ago` : `${Math.round(h / 24)}d ago`;
+  }
+  function item(n, st) {
+    const a = document.createElement("a"); a.className = "item"; a.href = st.url; a.target = "_blank"; a.rel = "noopener";
+    const num = document.createElement("span"); num.className = "num"; num.textContent = String(n).padStart(2, "0");
+    const body = document.createElement("div");
+    const src = document.createElement("div"); src.className = "src"; src.textContent = `${st.brand} · ${ago(st.published_at)}`;
+    const t = document.createElement("p"); t.className = "ttl"; t.textContent = st.title;
+    body.append(src, t); a.append(num, body); return a;
+  }
+  const today = () => new Date().toLocaleDateString("en-GB", {weekday: "long", day: "numeric", month: "short"});
+
+  function showRotation(stories) {
+    if (stories.length < 5) return;
+    const pool = stories.slice().sort(() => Math.random() - 0.5);
+    let next = 5;
+    itemsBox.replaceChildren(...pool.slice(0, 5).map((st, i) => item(i + 1, st)));
+    const title = $("sheet-title"); title.replaceChildren(); const live = document.createElement("span");
+    live.className = "live"; live.textContent = "LIVE"; title.append("SPITR.ME ", live);
+    $("sheet-when").textContent = today();
+    $("sample-note").textContent = "The latest from ITP’s newsrooms right now. Sign up and these become your picks.";
+    clearInterval(timer);
+    timer = setInterval(() => {
+      if (document.hidden) return;
+      const slot = Math.floor(Math.random() * 5), old = itemsBox.children[slot];
+      old.classList.add("fade");
+      setTimeout(() => {
+        const fresh = item(slot + 1, pool[next++ % pool.length]); fresh.classList.add("fade");
+        old.replaceWith(fresh); requestAnimationFrame(() => fresh.classList.remove("fade"));
+      }, 350);
+    }, 4000);
+  }
+
+  function showMine(data, token) {
+    clearInterval(timer);
+    const who = data.first_name || "you";
+    itemsBox.replaceChildren(...data.stories.map((st, i) => item(i + 1, st)));
+    $("sheet-title").textContent = `Picked for ${who}`;
+    $("sheet-when").textContent = today();
+    $("sample-note").textContent = "Your top stories right now. Opening one teaches SPITR, just like a click in the email.";
+    const me = $("me"); me.replaceChildren();
+    const hi = document.createElement("span"); hi.textContent = `You’re signed up${data.first_name ? ", " + data.first_name : ""}. `;
+    const set = document.createElement("a"); set.href = "manage.html?t=" + token; set.textContent = "Change my topics";
+    const out = document.createElement("a"); out.href = "#"; out.textContent = "Not you?";
+    out.addEventListener("click", ev => { ev.preventDefault(); store.set(null); me.hidden = true; $("nav-me").hidden = true; $("step1").hidden = false; $("msg1").hidden = false; loadFeed(); });
+    me.append(hi, document.createElement("br"), set, out); me.hidden = false;
+    $("step1").hidden = true; $("msg1").hidden = true;
+    const nav = $("nav-me"); nav.href = set.href; nav.hidden = false;
+  }
+
+  async function loadFeed() {
+    const token = store.get();
+    try {
+      if (token) {
+        const r = await fetch(FN + "feed?t=" + token);
+        if (r.ok) { const d = await r.json(); if (d.stories && d.stories.length) return showMine(d, token); }
+        if (r.status === 404) store.set(null);
+      }
+      const r = await fetch(FN + "feed");
+      if (r.ok) showRotation((await r.json()).stories || []);
+    } catch {}
+  }
+  loadFeed();
+
   $("step1").addEventListener("submit", ev => {
     ev.preventDefault();
     email = $("email").value.trim();
@@ -250,6 +347,7 @@ footer{font:12px/1.7 var(--mono);color:var(--muted);padding:28px 0 40px;text-ali
       const p = document.createElement("p");
       p.textContent = "Your first SPITR lands tomorrow at 06:30. Open what interests you and it will learn from there.";
       done.append(h, p); form.replaceWith(done);
+      if (out.t) { store.set(out.t); loadFeed(); }
       done.scrollIntoView({behavior: "smooth", block: "center"});
     } catch (e) {
       say(e.message, true); go.disabled = false;
