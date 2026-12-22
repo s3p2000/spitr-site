@@ -298,7 +298,7 @@ footer{font:12px/1.7 var(--mono);color:var(--muted);padding:28px 0 40px;text-ali
     const hour = new Date().getHours();
     eyebrow.textContent = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
     h1.textContent = data.first_name ? `Hello, ${data.first_name}.` : "Hello again.";
-    lede.textContent = "Here’s what SPITR would pick for you right now. Your next edition lands tomorrow at 06:30.";
+    lede.textContent = "Here’s what SPITR would pick for you right now. It keeps learning from every story you open.";
     const me = $("me"); me.replaceChildren();
     const hi = document.createElement("span"); hi.textContent = `You’re signed up${data.first_name ? ", " + data.first_name : ""}. `;
     const set = document.createElement("a"); set.href = "manage.html?t=" + token; set.textContent = "Change my topics";
@@ -349,12 +349,22 @@ footer{font:12px/1.7 var(--mono);color:var(--muted);padding:28px 0 40px;text-ali
       const out = await r.json().catch(() => ({}));
       if (!r.ok || !out.ok) throw new Error(out.error || "Something went wrong. Please try again.");
       const done = document.createElement("div"); done.className = "panel done";
-      const h = document.createElement("h2"); h.textContent = "You’re in.";
-      const p = document.createElement("p");
-      p.textContent = "Your first SPITR lands tomorrow at 06:30. Open what interests you and it will learn from there.";
-      done.append(h, p); form.replaceWith(done);
-      if (out.t) { store.set(out.t); loadFeed(); }
-      done.scrollIntoView({behavior: "smooth", block: "center"});
+      const h = document.createElement("h2"), p = document.createElement("p");
+      if (out.t) {
+        // New reader: remember them on this device and switch the top of the page to their picks.
+        h.textContent = "You’re in.";
+        p.textContent = "Your picks are now at the top of this page. Your daily SPITR email starts as soon as sending is switched on.";
+        done.append(h, p); form.replaceWith(done);
+        store.set(out.t); await loadFeed();
+        window.scrollTo({top: 0, behavior: "smooth"});
+      } else {
+        // Already a reader. We never hand out someone's page from an email address,
+        // so a returning reader on a new device needs their personal link.
+        h.textContent = "You’re already on the list.";
+        p.textContent = "To see your picks on this device, open your personal SPITR link here: it’s the “Change my topics” link in any SPITR email.";
+        done.append(h, p); form.replaceWith(done);
+        done.scrollIntoView({behavior: "smooth", block: "center"});
+      }
     } catch (e) {
       say(e.message, true); go.disabled = false;
     }
