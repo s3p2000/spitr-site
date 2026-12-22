@@ -293,11 +293,17 @@ footer{font:12px/1.7 var(--mono);color:var(--muted);padding:28px 0 40px;text-ali
     $("sheet-title").textContent = `Picked for ${who}`;
     $("sheet-when").textContent = today();
     $("sample-note").textContent = "Your top stories right now. Opening one teaches SPITR, just like a click in the email.";
+    const h1 = document.querySelector("h1"), lede = document.querySelector(".lede"), eyebrow = document.querySelector(".hero .eyebrow");
+    if (!h1.dataset.orig) { h1.dataset.orig = h1.innerHTML; lede.dataset.orig = lede.textContent; eyebrow.dataset.orig = eyebrow.textContent; }
+    const hour = new Date().getHours();
+    eyebrow.textContent = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+    h1.textContent = data.first_name ? `Hello, ${data.first_name}.` : "Hello again.";
+    lede.textContent = "Here’s what SPITR would pick for you right now. Your next edition lands tomorrow at 06:30.";
     const me = $("me"); me.replaceChildren();
     const hi = document.createElement("span"); hi.textContent = `You’re signed up${data.first_name ? ", " + data.first_name : ""}. `;
     const set = document.createElement("a"); set.href = "manage.html?t=" + token; set.textContent = "Change my topics";
     const out = document.createElement("a"); out.href = "#"; out.textContent = "Not you?";
-    out.addEventListener("click", ev => { ev.preventDefault(); store.set(null); me.hidden = true; $("nav-me").hidden = true; $("step1").hidden = false; $("msg1").hidden = false; loadFeed(); });
+    out.addEventListener("click", ev => { ev.preventDefault(); store.set(null); h1.innerHTML = h1.dataset.orig; lede.textContent = lede.dataset.orig; eyebrow.textContent = eyebrow.dataset.orig; me.hidden = true; $("nav-me").hidden = true; $("step1").hidden = false; $("msg1").hidden = false; loadFeed(); });
     me.append(hi, document.createElement("br"), set, out); me.hidden = false;
     $("step1").hidden = true; $("msg1").hidden = true;
     const nav = $("nav-me"); nav.href = set.href; nav.hidden = false;
